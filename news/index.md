@@ -1,5 +1,38 @@
 # Changelog
 
+## appliedepidata 0.0.0.9014
+
+- Fixed
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md):
+  it built each file name as `<name>.<extension>`, so it failed for
+  every dataset whose file in `inst/extdata` has another name
+  (`example_case_linelist_2020_10_08`, `example_missing`,
+  `example_other`, `case_linelists_linelist_cleaned_excel`,
+  `case_linelists_linelist_cleaned_rds`). *tableoftables.xlsx* has a new
+  `file` column with each dataset’s file name in `inst/extdata`, and
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+  copies that file (#50)
+- Indexed the six empty placeholder files of the dated linelist series
+  (`example_case_linelist_2020-10-02.csv` to `-05`,
+  `example_case_linelist20201006.csv`, `example_20201007linelist.csv`)
+  in the `example_case_linelist_outbreak_sle_2014` group, so
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+  copies them.
+  [`get_data()`](https://appliedepi.github.io/appliedepidata/reference/get_data.md)
+  now skips a dataset that has no R object and says so, instead of
+  stopping (#50)
+- Removed `franglais_AJS_AmTiman` from *tableoftables.xlsx*: it was a
+  test entry with no file and no R object, so neither
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+  nor
+  [`get_data()`](https://appliedepi.github.io/appliedepidata/reference/get_data.md)
+  could return it
+- Fixed the
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+  documentation: it said `.zip` files are unzipped, but
+  [`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+  copies them as they are
+
 ## appliedepidata 0.0.0.9013
 
 - Fixed `sle_adm3`: `validTo` held the Date `-1-11-30` in all 167 rows,

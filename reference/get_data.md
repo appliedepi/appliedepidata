@@ -105,8 +105,11 @@ The function operates as follows:
       objects and assigned to the global environment as separate
       entities.
 
-If any dataset cannot be found or loaded, the function will raise an
-error.
+Datasets with no R object (such as empty placeholder files) are skipped
+with a message; use
+[`save_data()`](https://appliedepi.github.io/appliedepidata/reference/save_data.md)
+to get their files. If no matching dataset has an R object, or a dataset
+cannot be loaded, the function raises an error.
 
 ## See also
 

@@ -1,10 +1,9 @@
 # Save Data Files to a Specified Directory
 
-The `save_data` function saves dataset files (and unzips them if
-necessary) based on search criteria such as dataset `name`, `language`,
-`group_identifier`, or `unique_identifier`. It checks for the existence
-of the required files, and if all files exist, they are either copied or
-unzipped into the specified directory.
+The `save_data` function saves dataset files based on search criteria
+such as dataset `name`, `language`, `group_identifier`, or
+`unique_identifier`. It checks for the existence of the required files,
+and if all files exist, copies them into the specified directory.
 
 ## Usage
 
@@ -71,13 +70,15 @@ follows these steps:
     `lookup_dataset` based on the provided search criteria (`name`,
     `language`, `group_identifier`, `usage` or `unique_identifier`).
 
-2.  **File Existence Check**: It checks if all required dataset files
-    exist using the `list_data` function. If any files are missing, an
-    error message lists them.
+2.  **File Existence Check**: It reads each dataset's file name from the
+    `file` column of *tableoftables.xlsx* and checks that the file
+    exists in `extdata`. If a dataset has no file, or a file is missing,
+    an error message lists them.
 
-3.  **File Copying and Unzipping**: If all files are found, the function
-    copies the files to the specified directory. If the files are zipped
-    (`.zip`), they are unzipped before being saved.
+3.  **File Copying**: If all files are found, the function copies the
+    files to the specified directory. A `.zip` file is copied as it is;
+    use [`utils::unzip()`](https://rdrr.io/r/utils/unzip.html) on the
+    saved file to extract it.
 
 ## Examples
 
